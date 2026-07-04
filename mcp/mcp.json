@@ -1,0 +1,58 @@
+{
+  "_readme": "MCP server template for Corvid. JSON has no comment syntax, so this _readme key and the _note keys below carry the explanations. See SETUP.md for how to register these with 'claude mcp add' or how to drop this file in as a project .mcp.json. Replace every UPPERCASE placeholder before use, then delete the _note and _readme keys if your tooling is strict about unknown fields.",
+  "mcpServers": {
+    "filesystem": {
+      "_note": "Read/write files under an explicitly allowed directory. Scope it tightly. Pass one or more absolute paths as trailing args; only those trees are reachable. Never point it at your whole home directory.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/ABSOLUTE/PATH/TO/ALLOWED/PROJECT"
+      ]
+    },
+    "git": {
+      "_note": "Read git history, diffs, and branches for one repository. Runs via uvx (the uv tool runner). Point --repository at the repo you want the agent to reason about.",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "/ABSOLUTE/PATH/TO/REPO"
+      ]
+    },
+    "github": {
+      "_note": "Interact with GitHub: issues, pull requests, code search, releases. Needs a personal access token with the minimum scopes you actually need (usually 'repo' for private repos, or none for public read). Store the token in the environment, not in this file, if you can.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT_HERE"
+      }
+    },
+    "memory": {
+      "_note": "A persistent knowledge graph the agent can write facts into and recall across sessions. Handy for long-running projects. Data is stored locally.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "sequential-thinking": {
+      "_note": "Gives the agent a structured scratchpad for multi-step reasoning. Useful for complex analysis and planning tasks. No credentials, no network.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "playwright": {
+      "_note": "Drive a real browser: navigate, click, fill forms, read the DOM, screenshot. Useful for web-app testing and automation. Runs headed or headless; the first run downloads a browser. Only point it at sites you are authorized to interact with.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
